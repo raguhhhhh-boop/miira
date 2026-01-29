@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Mithra ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, #fff1f4, #f7e6ea);
+  color: #3b3b3b;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 💗 FLOATING HEARTS (BACKGROUND) */
+#hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  top: -10px;
+  font-size: 16px;
+  opacity: 0.3;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* CONTENT ABOVE HEARTS */
+#lockScreen,
+#content,
+#lyricsBtn {
+  position: relative;
+  z-index: 3;
+}
+
+/* 🔐 PASSWORD SCREEN */
+#lockScreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 26px;
+  text-align: center;
+}
+
+#lockScreen h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+}
+
+#lockScreen p {
+  margin: 10px 0 22px;
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+#password {
+  width: 100%;
+  max-width: 260px;
+  padding: 14px;
+  border-radius: 30px;
+  border: 1px solid #e3c6ce;
+  text-align: center;
+}
+
+#unlockBtn {
+  margin-top: 16px;
+  padding: 12px 36px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #e8a1b0, #d88fa2);
+  color: #fff;
+  cursor: pointer;
+}
+
+#error {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: #a25c5c;
+}
+
+/* MAIN CONTENT */
+#content {
+  display: none;
+  animation: fadeIn 2s ease;
+}
+
+section {
+  padding: 70px 22px;
+  text-align: center;
+}
+
+/* CARD */
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 22px;
+  padding: 34px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* HERO */
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+}
+
+/* STORY */
+.story {
+  line-height: 1.9;
+}
+
+/* 📸🎥 GALLERY - HORIZONTAL SCROLL */
+.gallery {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-top: 26px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  z-index: 5;
+}
+
+/* Images 16:9 */
+.gallery img {
+  flex: 0 0 auto;
+  width: 320px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Videos 4:3 */
+.gallery video {
+  flex: 0 0 auto;
+  width: 320px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* PROMISE */
+.promise {
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+  padding: 30px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+/* 🎶 LYRICS BUTTON */
+#lyricsBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #e8a1b0, #d88fa2);
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: none;
+}
+
+/* 🎵 LYRICS POPUP */
+#lyricsPopup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+#lyricsBox {
+  background: rgba(255, 255, 255, 0.95);
+  max-width: 90%;
+  max-height: 70%;
+  border-radius: 22px;
+  padding: 26px;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+#lyricsBox h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 14px;
+}
+
+#lyricsBox p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+#closeLyrics {
+  margin-top: 18px;
+  padding: 8px 22px;
+  border-radius: 20px;
+  border: none;
+  background: #d88fa2;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+  /* Nothing special needed here for gallery, horizontal scroll is good on desktop too */
+}
+
+/* FADE */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+  <!-- 💗 HEARTS -->
+  <div id="hearts"></div>
+
+  <!-- 🎵 MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- 🔐 LOCK -->
+  <div id="lockScreen">
+    <h1>For Mithra</h1>
+    <p>Made with love, just for you</p>
+    <input type="password" id="password" placeholder="Our little secret" />
+    <button id="unlockBtn">Open 💗</button>
+    <div id="error"></div>
+  </div>
+
+  <!-- 🌸 CONTENT -->
+  <div id="content">
+    <section class="hero">
+      <h1>Mithra</h1>
+      <p>My favorite person, always❤</p>
+    </section>
+
+    <section>
+      <div class="card story">
+       The first time I met you, I didn’t notice anything around me.
+I only saw your face — and how beautiful it was.
+That moment, without even realizing it, I fell in love.
+When you started talking to me, I honestly don’t remember the words you said.
+I wasn’t listening — I was admiring you.
+That was our first meeting, on March 14.
+A friend of mine captured that moment in a photo, and even today, whenever I look at it, I can’t help but smile.
+That picture still holds my heart.
+On April 29, I gathered the courage to propose to you — and you accepted.
+That was the day our love story truly began.
+Our love isn’t something everyone can understand.
+We understood situations that others wouldn’t, and we faced misunderstandings that others might not see.
+Like every love story, we had fights and misunderstandings too — but we never gave up.
+No matter the problem, our love always finds its way back,
+because of our faith in Jesus, who brought us together and continues to guide us.
+One day, I realized something deeply —
+that you are in love with me even more than I am with you.
+That day, I made a promise to myself:
+no matter what happens, no matter how many times life tests us,
+I will never give up on you or on this love.
+I will keep praying for you and for our future family.
+I will hold us together, always.
+So stay close to me — we’ll make it through everything.
+This is our second Valentine’s Day,
+and I made this just to make it special for us❤
+        <b>You are deeply loved.</b>
+      </div>
+    </section>
+
+    <section>
+      <h2>Our Memories</h2>
+      <div class="gallery">
+        <img src="img1.jpg" alt="Memory 1" />
+        <img src="img2.jpg" alt="Memory 2" />
+        <img src="img3.jpg" alt="Memory 3" />
+        <img src="img4.jpg" alt="Memory 4" />
+
+        <video src="vid1.mp4" controls></video>
+        <video src="vid2.mp4" controls></video>
+        <video src="vid3.mp4" controls></video>
+        <video src="vid4.mp4" controls></video>
+      </div>
+    </section>
+
+    <section>
+      <div class="card promise">
+        I promise to protect your heart,  
+        and to choose you — every single day. Happy Valentine's day!!!
+      </div>
+    </section>
+
+    <footer>Made with love — Rahul ❤️</footer>
+  </div>
+
+  <!-- 🎶 LYRICS -->
+  <button id="lyricsBtn">Lyrics 💗</button>
+
+  <div id="lyricsPopup">
+    <div id="lyricsBox">
+      <h3>Our Song 🎶</h3>
+      <p>
+[Verse]  
+언제부터였는지 나도 잘 모르지만
+너에게 말하고 싶어 나의 모든 얘기를
+Just take it all
+I'm nothing without your love
+I promise I'll never leave your love
+My heart is beating 'cause of you
+Forever and ever and ever
+Only you can take my heart
+Dear my love, love, love
+I wanna stay
+      </p>
+      <button id="closeLyrics">Close</button>
+    </div>
+  </div>
+
+  <script>
+    /* 🔐 PASSWORD + 🎵 MUSIC */
+    const correctPassword = "0227";
+    const music = document.getElementById("bgMusic");
+
+    document.getElementById("unlockBtn").onclick = () => {
+      if (document.getElementById("password").value === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        document.getElementById("lyricsBtn").style.display = "block";
+
+        music.volume = 0;
+        music.play().catch(() => {});
+        let v = 0;
+        const fade = setInterval(() => {
+          if (v < 0.6) {
+            v += 0.02;
+            music.volume = v;
+          } else clearInterval(fade);
+        }, 200);
+      } else {
+        document.getElementById("error").innerText = "That’s not our secret 💗";
+      }
+    };
+
+    /* 💗 HEARTS */
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+      document.getElementById("hearts").appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }, 700);
+
+    /* 🎶 LYRICS POPUP */
+    const lyricsBtn = document.getElementById("lyricsBtn");
+    const lyricsPopup = document.getElementById("lyricsPopup");
+    const closeLyrics = document.getElementById("closeLyrics");
+
+    lyricsBtn.onclick = () => (lyricsPopup.style.display = "flex");
+    closeLyrics.onclick = () => (lyricsPopup.style.display = "none");
+  </script>
+</body>
+                      </html>
